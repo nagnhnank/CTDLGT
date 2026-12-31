@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+// Ham sap xep tang dan
+void SapXep(int a[], int n) {
+    int temp;
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (a[i] > a[j]) {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+}
+
+// Ham xuat mang
+void Xuat(int a[], int n) {
+    for (int i = 0; i < n; i++) {
+        cout << a[i] << " ";
+    }
+}
+
+int main() {
+    int a[100], n;
+
+    cout << "Nhap n: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    SapXep(a, n);
+
+    cout << "Mang sau khi sap xep: ";
+    Xuat(a, n);
+
+    return 0;
+}
